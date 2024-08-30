@@ -68,7 +68,7 @@ Create a billing alert so that you get notified when you are running low on cred
 22. Click on the Create Budget button and fill out the form as follows:
     * Budget name: Free trial budget
     * Time range: monthly
-    * Projects: select your project
+    * Projects: make sure that your project shows up in the drop-down (Note: if you only have one project you may not see it)
     * Services: all services
     * Uncheck Discounts
     * Uncheck Promotions and others
