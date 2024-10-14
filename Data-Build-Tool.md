@@ -61,3 +61,38 @@ permitted by applicable law.
 1. `python3 -m venv dbt-env`
 1. `source dbt-env/bin/activate`
 1. `pip install dbt-bigquery`
+1. `dbt --version`
+
+The output from the previous command should look like this:
+```
+Core:
+  - installed: 1.8.7
+  - latest:    1.8.7 - Up to date!
+
+Plugins:
+  - bigquery: 1.8.2 - Up to date!
+```
+
+### Part 4: Grant permissions and download keyfile
+1. Open a new tab and bring up the GCP console
+1. Open the IAM page
+1. Locate your compute engine default service account and click on the pencil to the right of it
+1. Replace the role Editor with Owner and click Save
+1. Open the Service Accounts page
+1. Locate your compute engine default service account and click the three vertical dots next to it
+1. Choose the Manage keys option
+1. Click the Add Key button and select Create new key
+1. Choose JSON for the key type and click Create
+1. Save the keyfile to your local machine as `cs378-fa2024-dbt.json`
+1. Open the Compute Engine page
+1. Next to your VM, you should see an SSH option
+1. Click the down arrow next to the SSH option and choose Open in browser window
+1. Click Authorize when prompted
+1. Click the Upload File option at the top of the SSH window
+1. Browse to `cs378-fa2024-dbt.json` and copy it to your VM
+
+### Part 4: Configure dbt
+1. `dbt init jaffle_shop`
+1. Enter `1` for bigquery
+1. Enter `2` for service_account
+1. 
