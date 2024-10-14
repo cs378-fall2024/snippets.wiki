@@ -99,7 +99,7 @@ Plugins:
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
 1. Enter `/root/.dbt/cs378-fa2024-dbt.json` when prompted for your keyfile
-1. Enter your project id. If you don't know it, bring up a new tab to Cloud Shell and run the command `echo $GOOGLE_CLOUD_PROJECT`
+1. Enter your project id. If you don't know it, bring up a new tab to Cloud Shell and run the command: `echo $GOOGLE_CLOUD_PROJECT`
 1. Enter `jaffle_shop` for the dataset  
 1. Enter `1` for number of threads
 1. Accept the default value for the `job_execution_timeout_seconds`
