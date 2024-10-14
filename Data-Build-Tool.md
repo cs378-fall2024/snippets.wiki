@@ -89,10 +89,23 @@ Plugins:
 1. Click the down arrow next to the SSH option and choose Open in browser window
 1. Click Authorize when prompted
 1. Click the Upload File option at the top of the SSH window
-1. Browse to `cs378-fa2024-dbt.json` and copy it to your VM
+1. Browse to `cs378-fa2024-dbt.json` and choose the upload file option
+1. Once the file has been copied, you can close the SSH browser window
 
 ### Part 4: Configure dbt
+1. Go back to the Cloud Shell editor (and click Reconnect if your session timed-out)
+1. Move the keyfile from your home directory to `/root/.dbt`. For example: `mv /home/shirley_cohen/cs378-fa2024-dbt.json /root/.dbt`
 1. `dbt init jaffle_shop`
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
-1. 
+1. Enter `/root/.dbt/cs378-fa2024-dbt.json` when prompted for your keyfile
+1. Enter your project id. If you don't know it, bring up a new tab to Cloud Shell and run the command `echo $GOOGLE_CLOUD_PROJECT`
+1. Enter `jaffle_shop` for the dataset  
+1. Enter `1` for number of threads
+1. Accept the default value for the `job_execution_timeout_seconds`
+1. Enter `1` for US
+
+The output from the previous command should look similar to:
+```
+21:35:13  Profile jaffle_shop written to /root/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+```
