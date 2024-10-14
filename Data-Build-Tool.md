@@ -16,7 +16,7 @@ _Only one person per group needs to go through this setup._
 --create-disk=auto-delete=yes,boot=yes,device-name=dbt,image=projects/debian-cloud/global/images/debian-12-bookworm-v20241009,mode=rw,size=20,type=pd-balanced --no-shielded-secure-boot --shielded-vtpm 
 --shielded-integrity-monitoring --labels=goog-ec-src=vm_add-gcloud --reservation-affinity=any`
 
-You should see a message similar to:<br>
+Your output should look similar to:<br>
 ```
 Created [https://www.googleapis.com/compute/v1/projects/cs378-fa2024/zones/us-central1-c/instances/dbt].
 WARNING: Some requests generated warnings:
@@ -31,4 +31,33 @@ EXTERNAL_IP: 34.10.197.13
 STATUS: RUNNING
 ```
 
-### Part 2: Install dbt on your VM
+### Part 2: Connect to your VM
+1. `gcloud compute ssh --zone "us-central1-c" "dbt"` 
+1. Type `Y` to continue
+1. Hit Return to leave the passphrase empty
+
+Your output should look similar to:
+```
+Updating project ssh metadata...workingUpdated [https://www.googleapis.com/compute/v1/projects/cs378-fa2024].                                               
+Updating project ssh metadata...done.                                                                                                                       
+Waiting for SSH key to propagate.
+Warning: Permanently added 'compute.7694114862252738854' (ED25519) to the list of known hosts.
+Linux dbt 6.1.0-26-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.112-1 (2024-09-30) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+```
+
+### Part 3: Install OS updates, python, and dbt
+1. `sudo su -`
+1. `apt-get update`
+1. `apt install git -y`
+1. `apt install python3`
+1. `apt install python3.11-venv -y`
+1. `python3 -m venv dbt-env`
+1. `source dbt-env/bin/activate`
+1. `pip install dbt-bigquery`
