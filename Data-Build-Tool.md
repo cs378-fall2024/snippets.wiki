@@ -109,3 +109,53 @@ The output from the previous command should look similar to:
 ```
 21:35:13  Profile jaffle_shop written to /root/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
 ```
+
+### Part 5: Test your dbt install
+1. `cd jaffle_shop`
+1. `dbt debug`
+
+The output should look like this:
+```
+(dbt-env) root@dbt:~/jaffle_shop# dbt debug
+21:37:47  Running with dbt=1.8.7
+21:37:47  dbt version: 1.8.7
+21:37:47  python version: 3.11.2
+21:37:47  python path: /root/dbt-env/bin/python3
+21:37:47  os info: Linux-6.1.0-26-cloud-amd64-x86_64-with-glibc2.36
+21:37:48  Using profiles dir at /root/.dbt
+21:37:48  Using profiles.yml file at /root/.dbt/profiles.yml
+21:37:48  Using dbt_project.yml file at /root/jaffle_shop/dbt_project.yml
+21:37:48  adapter type: bigquery
+21:37:48  adapter version: 1.8.2
+21:37:48  Configuration:
+21:37:48    profiles.yml file [OK found and valid]
+21:37:48    dbt_project.yml file [OK found and valid]
+21:37:48  Required dependencies:
+21:37:48   - git [OK found]
+
+21:37:48  Connection:
+21:37:48    method: service-account
+21:37:48    database: cs378-fa2024
+21:37:48    execution_project: cs378-fa2024
+21:37:48    schema: jaffle_shop
+21:37:48    location: US
+21:37:48    priority: interactive
+21:37:48    maximum_bytes_billed: None
+21:37:48    impersonate_service_account: None
+21:37:48    job_retry_deadline_seconds: None
+21:37:48    job_retries: 1
+21:37:48    job_creation_timeout_seconds: None
+21:37:48    job_execution_timeout_seconds: 300
+21:37:48    timeout_seconds: 300
+21:37:48    client_id: None
+21:37:48    token_uri: None
+21:37:48    dataproc_region: None
+21:37:48    dataproc_cluster_name: None
+21:37:48    gcs_bucket: None
+21:37:48    dataproc_batch: None
+21:37:48  Registered adapter: bigquery=1.8.2
+21:37:49    Connection test: [OK connection ok]
+
+21:37:49  All checks passed!
+(dbt-env) root@dbt:~/jaffle_shop#
+```
