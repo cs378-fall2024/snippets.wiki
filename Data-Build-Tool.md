@@ -110,7 +110,7 @@ The output from the previous command should look similar to:
 21:35:13  Profile jaffle_shop written to /root/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
 ```
 
-### Part 5: Test your dbt install
+### Part 5: Test your configuration
 1. `cd jaffle_shop`
 1. `dbt debug`
 
@@ -159,3 +159,185 @@ The output should look like this:
 21:37:49  All checks passed!
 (dbt-env) root@dbt:~/jaffle_shop#
 ```
+
+Part 6: Create BigQuery Dataset
+1. Create a dataset in BQ named `jaffle_shop` in the `us-central1` region
+1. Open the file `/root/.dbt/profiles.yml` and change the value of the location field from `US` to `us-central1`
+
+Part 7: Run dbt
+1. `cd jaffle_shop`
+1. `dbt run`
+
+The output should look similar to this:
+```
+(dbt-env) root@dbt:~/jaffle_shop# dbt run
+00:14:26  Running with dbt=1.8.7
+00:14:27  Registered adapter: bigquery=1.8.2
+00:14:27  Found 2 models, 4 data tests, 479 macros
+00:14:27  
+00:14:28  Concurrency: 1 threads (target='dev')
+00:14:28  
+00:14:28  1 of 2 START sql table model jaffle_shop.my_first_dbt_model .................... [RUN]
+00:14:30  1 of 2 OK created sql table model jaffle_shop.my_first_dbt_model ............... [CREATE TABLE (2.0 rows, 0 processed) in 2.27s]
+00:14:30  2 of 2 START sql view model jaffle_shop.my_second_dbt_model .................... [RUN]
+00:14:31  2 of 2 OK created sql view model jaffle_shop.my_second_dbt_model ............... [CREATE VIEW (0 processed) in 0.73s]
+00:14:31  
+00:14:31  Finished running 1 table model, 1 view model in 0 hours 0 minutes and 3.38 seconds (3.38s).
+00:14:31  
+00:14:31  Completed successfully
+00:14:31  
+00:14:31  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
+(dbt-env) root@dbt:~/jaffle_shop#
+```
+Take a look at the dbt models in `jaffle_shop/models/example` and look at the output in BQ. 
+
+Part 9: Configure dbt for python
+So far, we have created SQL models with dbt. But we can also use dbt to create [Python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the Python runtime that dbt supports is PySpark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
+
+1. Go to the GCP console and open the Cloud Storage page
+1. Create a new bucket in us-central1 for Dataproc logs. 
+1. Go back to Cloud Shell and run: `gcloud services enable dataproc.googleapis.com` (to enable the Dataproc API)
+1. Edit the `/root/.dbt/profiles.yml` as follows:
+```
+jaffle_shop:
+  outputs:
+    dev:
+      method: service-account
+      keyfile: /home/root/.dbt/cs378-fa2024-dbt.json 
+      dataset: jaffle_shop
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      location: us-central1
+      priority: interactive
+      project: <YOUR_PROJECT_ID>
+      threads: 1
+      type: bigquery
+      submission_method: serverless
+      dataproc_batch:
+        runtime_config:
+          container_image: us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3
+      dataproc_region: us-central1
+      gcs_bucket: <YOUR_GCS_BUCKET>
+  target: dev
+```
+Note that the lines starting from `submission_method` to `gcs_bucket:` are new. Make sure you keep the same line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
+
+Part 10: Test python configuration
+1. `cd jaffle_shop`
+1. `dbt debug`
+
+The output should look similar to:
+``` 
+(dbt-env) root@dbt:~/jaffle_shop# dbt debug
+01:23:12  Running with dbt=1.8.7
+01:23:12  dbt version: 1.8.7
+01:23:12  python version: 3.11.2
+01:23:12  python path: /root/dbt-env/bin/python3
+01:23:12  os info: Linux-6.1.0-26-cloud-amd64-x86_64-with-glibc2.36
+01:23:13  Using profiles dir at /root/.dbt
+01:23:13  Using profiles.yml file at /root/.dbt/profiles.yml
+01:23:13  Using dbt_project.yml file at /root/jaffle_shop/dbt_project.yml
+01:23:13  adapter type: bigquery
+01:23:13  adapter version: 1.8.2
+01:23:13  Configuration:
+01:23:13    profiles.yml file [OK found and valid]
+01:23:13    dbt_project.yml file [OK found and valid]
+01:23:13  Required dependencies:
+01:23:13   - git [OK found]
+
+01:23:13  Connection:
+01:23:13    method: service-account
+01:23:13    database: cs378-fa2024
+01:23:13    execution_project: cs378-fa2024
+01:23:13    schema: jaffle_shop
+01:23:13    location: us-central1
+01:23:13    priority: interactive
+01:23:13    maximum_bytes_billed: None
+01:23:13    impersonate_service_account: None
+01:23:13    job_retry_deadline_seconds: None
+01:23:13    job_retries: 1
+01:23:13    job_creation_timeout_seconds: None
+01:23:13    job_execution_timeout_seconds: 300
+01:23:13    timeout_seconds: 300
+01:23:13    client_id: None
+01:23:13    token_uri: None
+01:23:13    dataproc_region: us-central1
+01:23:13    dataproc_cluster_name: None
+01:23:13    gcs_bucket: cs378-fa2024-dataproc
+01:23:13    dataproc_batch: {'runtime_config': {'container_image': 'us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3'}}
+01:23:13  Registered adapter: bigquery=1.8.2
+01:23:14    Connection test: [OK connection ok]
+
+01:23:14  All checks passed!
+(dbt-env) root@dbt:~/jaffle_shop# 
+```
+
+Part 11: Enable Private Google Access on subnetwork 
+1. From the GCP Console, open the VPC page
+1. Under VPC networks, select the default network
+1. Click on the Subnets tab and locate the default subnet in us-central1
+1. From the Subnet details page, click Edit to edit the default subnet
+1. Change the Private Google Access option from off to on and save the changes
+
+
+Part 12: Create a python model
+1. Create a python file in the `jaffle_shop/models/examples` folder called `my_python_model.py`
+1. Copy these contents into your file:
+```
+import json, pandas
+import vertexai
+from vertexai.generative_models import GenerativeModel
+
+project_id = "cs378-fa2024"
+region = "us-central1"
+model_name = "gemini-1.5-flash-001"
+prompt = """Here is a list of ids and names.
+I want you to check if the name corresponds to a real airport. If it does, return the original id and name along with 
+the icao code, iata code, city, state or province, and country.
+Return the results as json.
+For example,
+{"name": "Los Angeles International Airport": "icao": "KLAX", "iata": "LAX", "city": "Los Angelos", "state": "CA", "co
+untry": "United States"},
+{"name": "Adak Airport": "icao": "PADK", "iata": "ADK", "city": "Adak Island", "state": "AK", "country": "United State
+s"}
+Don't return the records which are not valid airports.
+
+Below is the list of names:
+"Los Angeles International Airport, United States"
+"Adak Airport, United States"
+"""
+
+def model(dbt, session):
+
+    dbt.config(materialized="table")
+
+    vertexai.init(project=project_id, location=region)
+    model = GenerativeModel(model_name)
+    resp = model.generate_content([prompt])
+    resp_text = resp.text.replace("```json", "").replace("```", "").replace("\n", "")
+    print(resp_text)
+    
+    json_obj = json.loads(resp_text)
+    df_airports = session.createDataFrame(json_obj) 
+    return df_airports
+```
+
+Part 12: Run the python model
+1. `cd jaffle_shop`
+1. `dbt run --select my_third_dbt_model`
+
+The output should look similar to this:
+```
+01:54:09  Running with dbt=1.8.7
+01:54:10  Registered adapter: bigquery=1.8.2
+01:54:10  Found 3 models, 4 data tests, 479 macros
+01:54:10  
+01:54:11  Concurrency: 1 threads (target='dev')
+01:54:11  
+01:54:11  1 of 1 START python table model jaffle_shop.my_third_dbt_model ................. [RUN]
+01:54:11  BigQuery adapter: Submitting batch job with id: cb247ad5-106e-44a8-b8a2-392785997b3b
+```
+
+Part 13: Generate documentation
+
+Part 14: Configure the SSH tunnel
