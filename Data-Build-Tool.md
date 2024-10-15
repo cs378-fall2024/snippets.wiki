@@ -338,6 +338,11 @@ The output should look similar to this:
 01:54:11  BigQuery adapter: Submitting batch job with id: cb247ad5-106e-44a8-b8a2-392785997b3b
 ```
 
-### Part 12: Generate documentation
+### Part 12: Review the output
+1. From the GCP console, go to Batches Dataproc
+1. Click on the running job to see the output
+1. Wait about 5 minutes and the job should complete successfully. 
 
-### Part 13: Configure the SSH tunnel
+### Part 13: Generate project documentation
+
+### Part 14: Configure the SSH tunnel
