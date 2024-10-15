@@ -346,3 +346,21 @@ The output should look similar to this:
 ### Part 13: Generate project documentation
 
 ### Part 14: Configure the SSH tunnel
+
+### Part 15: Review generated documentation
+
+### Part 15: Shutdown VM
+
+_In order to not run out to GCP credits, it's very important that you get into the habit of stopping your VM when you're not using it._
+
+1. Go to the Compute Engine page on the GCP console
+1. Select your instance and click Stop to shut down your VM
+1. When you're ready to resume your work, go back to this page and click Start. The VM should start up within a minute. 
+
+### Part 16: Resume Work
+1. Go to the Compute Engine page on the GCP console
+1. Select your instance and click Start to start up your VM
+1. Open Cloud Shell and run these commands in the terminal:
+1. `gcloud compute ssh --zone "us-central1-c" "dbt"`
+1. `sudo su -`
+1. `source dbt-env/bin/activate`
