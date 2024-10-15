@@ -160,11 +160,11 @@ The output should look like this:
 (dbt-env) root@dbt:~/jaffle_shop#
 ```
 
-Part 6: Create BigQuery Dataset
+### Part 6: Create BigQuery Dataset
 1. Create a dataset in BQ named `jaffle_shop` in the `us-central1` region
 1. Open the file `/root/.dbt/profiles.yml` and change the value of the location field from `US` to `us-central1`
 
-Part 7: Run dbt
+### Part 7: Run dbt
 1. `cd jaffle_shop`
 1. `dbt run`
 
@@ -191,7 +191,7 @@ The output should look similar to this:
 ```
 Take a look at the dbt models in `jaffle_shop/models/example` and look at the output in BQ. 
 
-Part 9: Configure dbt for python
+### Part 8: Configure dbt for python
 So far, we have created SQL models with dbt. But we can also use dbt to create [Python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the Python runtime that dbt supports is PySpark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
 
 1. Go to the GCP console and open the Cloud Storage page
@@ -222,7 +222,7 @@ jaffle_shop:
 ```
 Note that the lines starting from `submission_method` to `gcs_bucket:` are new. Make sure you keep the same line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
 
-Part 10: Test python configuration
+### Part 9: Test python configuration
 1. `cd jaffle_shop`
 1. `dbt debug`
 
@@ -272,7 +272,7 @@ The output should look similar to:
 (dbt-env) root@dbt:~/jaffle_shop# 
 ```
 
-Part 11: Enable Private Google Access on subnetwork 
+### Part 10: Enable Private Google Access on subnetwork 
 1. From the GCP Console, open the VPC page
 1. Under VPC networks, select the default network
 1. Click on the Subnets tab and locate the default subnet in us-central1
@@ -280,7 +280,7 @@ Part 11: Enable Private Google Access on subnetwork
 1. Change the Private Google Access option from off to on and save the changes
 
 
-Part 12: Create a python model
+### Part 11: Create a python model
 1. Create a python file in the `jaffle_shop/models/examples` folder called `my_python_model.py`
 1. Copy these contents into your file:
 ```
@@ -322,7 +322,7 @@ def model(dbt, session):
     return df_airports
 ```
 
-Part 12: Run the python model
+### Part 11: Run the python model
 1. `cd jaffle_shop`
 1. `dbt run --select my_third_dbt_model`
 
@@ -338,6 +338,6 @@ The output should look similar to this:
 01:54:11  BigQuery adapter: Submitting batch job with id: cb247ad5-106e-44a8-b8a2-392785997b3b
 ```
 
-Part 13: Generate documentation
+### Part 12: Generate documentation
 
-Part 14: Configure the SSH tunnel
+### Part 13: Configure the SSH tunnel
