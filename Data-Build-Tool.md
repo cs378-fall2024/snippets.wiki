@@ -351,7 +351,7 @@ The output should look similar to this:
 
 ### Part 15: Shutdown VM
 
-_In order to not run out to GCP credits, it's very important that you get into the habit of stopping your VM when you're not using it._
+_To avoid running out to GCP credits, it's very important that you get into the habit of stopping your VM when you're not using it._
 
 1. Go to the Compute Engine page on the GCP console
 1. Select your instance and click Stop to shut down your VM
