@@ -258,7 +258,7 @@ The output should look similar to:
 01:23:13    job_retry_deadline_seconds: None
 01:23:13    job_retries: 1
 01:23:13    job_creation_timeout_seconds: None
-01:23:13    job_execution_timeout_seconds: 300
+01:23:13    job_execution_timeout_seconds: 1800
 01:23:13    timeout_seconds: 300
 01:23:13    client_id: None
 01:23:13    token_uri: None
@@ -291,7 +291,7 @@ from vertexai.generative_models import GenerativeModel
 region = "us-central1"
 model_name = "gemini-1.5-flash-001"
 prompt = """Here is a list of names.
-I want you to check if the names correspond to real airports. If they doe, return the name of the airport along with 
+I want you to check if the names correspond to real airports. If they do, return the name of the airport along with 
 the icao code, iata code, city, state or province, and country of the airport.
 Return the results as json.
 For example:
@@ -340,7 +340,7 @@ The output should look similar to this:
 ### Part 12: Review the output
 1. From the GCP console, go to Batches Dataproc
 1. Click on the running job to see the output
-1. Wait about 5 minutes and the job should complete successfully. 
+1. Wait 5-6 minutes and the job should complete successfully. 
 
 ### Part 13: Generate project documentation
 
