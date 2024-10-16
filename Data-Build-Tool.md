@@ -145,7 +145,7 @@ The output should look like this:
 21:37:48    job_retry_deadline_seconds: None
 21:37:48    job_retries: 1
 21:37:48    job_creation_timeout_seconds: None
-21:37:48    job_execution_timeout_seconds: 300
+21:37:48    job_execution_timeout_seconds: 1800
 21:37:48    timeout_seconds: 300
 21:37:48    client_id: None
 21:37:48    token_uri: None
