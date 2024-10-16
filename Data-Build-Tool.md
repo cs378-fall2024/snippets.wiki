@@ -195,9 +195,10 @@ Take a look at the dbt models in `jaffle_shop/models/example` and look at the ou
 So far, we have created SQL models with dbt. But we can also use dbt to create [Python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the Python runtime that dbt supports is PySpark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
 
 1. Go to the GCP console and open the Cloud Storage page
-1. Create a new bucket in us-central1 for Dataproc logs. 
+1. Create a new bucket in us-central1 for storing the Dataproc logs
 1. Go back to Cloud Shell and run: `gcloud services enable dataproc.googleapis.com` (to enable the Dataproc API)
-1. Edit the `/root/.dbt/profiles.yml` as follows:
+1. Edit `/root/jaffle_shop/dbt_project.yml` by replacing the last line of the file from `+materialized: view` to `+materialized: table` 
+1. Edit `/root/.dbt/profiles.yml` by making it look like this one:
 ```
 jaffle_shop:
   outputs:
@@ -220,7 +221,7 @@ jaffle_shop:
       gcs_bucket: <YOUR_GCS_BUCKET>
   target: dev
 ```
-Note that the lines starting from `submission_method` to `gcs_bucket:` are new. Make sure you keep the same line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
+Note that the section starting from `submission_method:` to `gcs_bucket:` is new. Make sure you preserve the line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
 
 ### Part 9: Test python configuration
 1. `cd jaffle_shop`
@@ -279,23 +280,21 @@ The output should look similar to:
 1. From the Subnet details page, click Edit to edit the default subnet
 1. Change the Private Google Access option from off to on and save the changes
 
-
 ### Part 11: Create a python model
 1. Create a python file in the `jaffle_shop/models/examples` folder called `my_python_model.py`
-1. Copy these contents into your file:
+1. Copy the contents below into the file:
 ```
 import json, pandas
 import vertexai
 from vertexai.generative_models import GenerativeModel
 
-project_id = "cs378-fa2024"
 region = "us-central1"
 model_name = "gemini-1.5-flash-001"
-prompt = """Here is a list of ids and names.
-I want you to check if the name corresponds to a real airport. If it does, return the original id and name along with 
-the icao code, iata code, city, state or province, and country.
+prompt = """Here is a list of names.
+I want you to check if the names correspond to real airports. If they doe, return the name of the airport along with 
+the icao code, iata code, city, state or province, and country of the airport.
 Return the results as json.
-For example,
+For example:
 {"name": "Los Angeles International Airport": "icao": "KLAX", "iata": "LAX", "city": "Los Angelos", "state": "CA", "co
 untry": "United States"},
 {"name": "Adak Airport": "icao": "PADK", "iata": "ADK", "city": "Adak Island", "state": "AK", "country": "United State
@@ -310,8 +309,7 @@ Below is the list of names:
 def model(dbt, session):
 
     dbt.config(materialized="table")
-
-    vertexai.init(project=project_id, location=region)
+    vertexai.init(location=region)
     model = GenerativeModel(model_name)
     resp = model.generate_content([prompt])
     resp_text = resp.text.replace("```json", "").replace("```", "").replace("\n", "")
@@ -319,6 +317,7 @@ def model(dbt, session):
     
     json_obj = json.loads(resp_text)
     df_airports = session.createDataFrame(json_obj) 
+    df_airports.show(n=2)
     return df_airports
 ```
 
