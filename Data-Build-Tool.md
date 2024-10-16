@@ -384,6 +384,18 @@ The output should look like:
 (dbt-env) root@dbt:~/jaffle_shop#
 ```
 3. `dbt docs serve --port 8181`
+The output should look like this:
+```
+(dbt-env) root@dbt:~/jaffle_shop# dbt docs serve --port 8181
+02:13:25  Running with dbt=1.8.7
+Serving docs at 8181
+To access from your browser, navigate to: http://localhost:8181
+
+
+
+Press Ctrl+C to exit.
+
+```
 
 ### Part 15: Create the SSH tunnel
 1. On your laptop, download and install the [google cloud SDK](https://cloud.google.com/sdk/docs/install-sdk)
