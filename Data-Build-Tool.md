@@ -403,7 +403,8 @@ Press Ctrl+C to exit.
 1. On your laptop, download and install the [google cloud SDK](https://cloud.google.com/sdk/docs/install-sdk)
 1. Open a terminal/command prompt (depending on whether you're running OSX or Windows) 
 1. Run `gcloud init` to initialize the SDK. Be sure to authenticate with your gmail account and select your project id when prompted
-1. Run `gcloud compute ssh dbt --project cs378-fa2024 --zone us-central1-c -- -NL 8181:localhost:8181` to set up your SSH tunnel
+1. For Mac OS, run the following command to set up your SSH tunnel: `gcloud compute ssh dbt --project cs378-fa2024 --zone us-central1-c -- -NL 8181:localhost:8181` (Make sure to add your project id instead of `cs378-fa2024`)
+ For Windows OS use this instead `gcloud compute ssh dbt --project cs378-fa2024 --zone us-central1-c -- -L 8181:localhost:8181` (Make sure to add your project id instead of `cs378-fa2024`)
 1. Open a browser window and navigate to localhost:8181
 1. You should see the generated DBT documentation for the jaffle_shop project
 1. If you click on the green circle on the right-hand corner of the page, you should see the lineage graph of your 3 dbt models
