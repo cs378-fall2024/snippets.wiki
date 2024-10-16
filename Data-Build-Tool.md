@@ -192,7 +192,7 @@ The output should look similar to this:
 Take a look at the dbt models in `jaffle_shop/models/example` and look at the output in BQ. 
 
 ### Part 8: Configure dbt for python
-So far, we have created SQL models with dbt. But we can also use dbt to create [Python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the Python runtime that dbt supports is PySpark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
+So far, we have created SQL models with dbt. But we can also use dbt to create [python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the python runtime that dbt supports is pyspark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
 
 1. Go to the GCP console and open the Cloud Storage page
 1. Create a new bucket in us-central1 for storing the Dataproc logs
@@ -340,14 +340,50 @@ The output should look similar to this:
 1. From the GCP console, go to Batches Dataproc
 1. Click on the running job to see the output
 1. Wait 5-6 minutes and the job should complete successfully. 
+1. When you come back to the Cloud Shell terminal, you should see the output from your job:
+
+```
+(dbt-env) root@dbt:~/jaffle_shop# dbt run --select my_third_dbt_model
+01:52:03  Running with dbt=1.8.7
+01:52:04  Registered adapter: bigquery=1.8.2
+01:52:05  Found 3 models, 4 data tests, 479 macros
+01:52:05  
+01:52:05  Concurrency: 1 threads (target='dev')
+01:52:05  
+01:52:05  1 of 1 START python table model jaffle_shop.my_third_dbt_model ................. [RUN]
+01:52:06  BigQuery adapter: Submitting batch job with id: 4c8029d0-13e5-498e-9dee-c0b8147ac4f7
+01:57:57  1 of 1 OK created python table model jaffle_shop.my_third_dbt_model ............ [OK in 351.31s]
+01:57:57  
+01:57:57  Finished running 1 table model in 0 hours 5 minutes and 51.73 seconds (351.73s).
+01:57:57  
+01:57:57  Completed successfully
+01:57:57  
+01:57:57  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+(dbt-env) root@dbt:~/jaffle_shop#
+```
 
 ### Part 13: Configure the firewall
-1. Edit `/etc/ssh/sshd_config`, replacing the line `GatewayPorts no` to `GatewayPorts yes`.
+1. Edit `/etc/ssh/sshd_config`, replacing the line `#GatewayPorts no` to `GatewayPorts yes`.
 1. Run the command: `service sshd restart`
 
 ### Part 14: Generate dbt documentation for your project
 1. cd `/root/jaffle_shop`
 1. `dbt docs generate` 
+
+The output should look like:
+```
+(dbt-env) root@dbt:~/jaffle_shop# dbt docs generate
+02:10:39  Running with dbt=1.8.7
+02:10:40  Registered adapter: bigquery=1.8.2
+02:10:40  Found 3 models, 4 data tests, 479 macros
+02:10:40  
+02:10:41  Concurrency: 1 threads (target='dev')
+02:10:41  
+02:10:41  Building catalog
+02:10:43  Catalog written to /root/jaffle_shop/target/catalog.json
+(dbt-env) root@dbt:~/jaffle_shop#
+```
+3. `dbt docs serve --port 8181`
 
 ### Part 15: Create the SSH tunnel
 1. On your laptop, download and install the [google cloud SDK](https://cloud.google.com/sdk/docs/install-sdk)
