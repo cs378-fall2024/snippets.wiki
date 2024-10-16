@@ -317,7 +317,6 @@ def model(dbt, session):
     
     json_obj = json.loads(resp_text)
     df_airports = session.createDataFrame(json_obj) 
-    df_airports.show(n=2)
     return df_airports
 ```
 
