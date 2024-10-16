@@ -94,7 +94,7 @@ Plugins:
 
 ### Part 4: Configure dbt
 1. Go back to the Cloud Shell editor (and click Reconnect if your session timed-out)
-1. Move the keyfile from your home directory to `/root/.dbt`. For example: `mv /home/shirley_cohen/cs378-fa2024-dbt.json /root/.dbt`
+1. Move the keyfile from your home directory to `/root/.dbt/`. For example: `mv /home/shirley_cohen/cs378-fa2024-dbt.json /root/.dbt/`
 1. `dbt init jaffle_shop`
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
@@ -281,7 +281,7 @@ The output should look similar to:
 1. Change the Private Google Access option from off to on and save the changes
 
 ### Part 11: Create a python model
-1. Create a python file in the `jaffle_shop/models/examples` folder called `my_python_model.py`
+1. Create a python file in the `jaffle_shop/models/examples` folder called `my_third_dbt_model.py`
 1. Copy the contents below into the file:
 ```
 import json, pandas
@@ -321,8 +321,10 @@ def model(dbt, session):
 ```
 
 ### Part 11: Run the python model
-1. `cd jaffle_shop`
-1. `dbt run --select my_third_dbt_model`
+1. Edit the `/root/.dbt/profiles.yml` and change `job_execution_timeout_seconds: 300`
+ to `job_execution_timeout_seconds: 1800`
+2. `cd jaffle_shop`
+3. `dbt run --select my_third_dbt_model` (It should take 5-6 minutes to run. Meanwhile, go to Part 12 to check the running job.)
 
 The output should look similar to this:
 ```
