@@ -291,8 +291,8 @@ from vertexai.generative_models import GenerativeModel
 region = "us-central1"
 model_name = "gemini-1.5-flash-001"
 prompt = """Here is a list of names.
-I want you to check if the names correspond to real airports. If they do, return the name of the airport along with 
-the icao code, iata code, city, state or province, and country of the airport.
+I want you to check if the names correspond to real airports. For each real airport, return its name along with 
+its icao code, iata code, city, state or province, and country.
 Return the results as json.
 For example:
 {"name": "Los Angeles International Airport": "icao": "KLAX", "iata": "LAX", "city": "Los Angelos", "state": "CA", "co
