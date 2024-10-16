@@ -341,15 +341,30 @@ The output should look similar to this:
 1. Click on the running job to see the output
 1. Wait 5-6 minutes and the job should complete successfully. 
 
-### Part 13: Generate project documentation
+### Part 13: Configure the firewall
+1. Edit `/etc/ssh/sshd_config`, replacing the line `GatewayPorts no` to `GatewayPorts yes`.
+1. Run the command: `service sshd restart`
 
-### Part 14: Configure the SSH tunnel
+### Part 14: Generate dbt documentation for your project
+1. cd `/root/jaffle_shop`
+1. `dbt docs generate` 
 
-### Part 15: Review generated documentation
+### Part 15: Create the SSH tunnel
+1. On your laptop, download and install the [google cloud SDK](https://cloud.google.com/sdk/docs/install-sdk)
+1. Open a terminal/command prompt (depending on whether you're running OSX or Windows) 
+1. Run `gcloud init` to initialize the SDK. Be sure to authenticate with your gmail account and select your project id when prompted
+1. Run ```gcloud compute ssh dbt \
+    --project cs378-fa2024 \
+    --zone us-central1-c \
+    -- -NL 8181:localhost:8181
+``` to set up your SSH tunnel
+1. Open a browser window and navigate to localhost:8181
+1. You should see the generated DBT documentation for the jaffle_shop project
+1. If you click on the pencil icon on the lower right-hand side of the page, you should see the data lineage graph
 
 ### Part 15: Shutdown VM
 
-_To avoid running out to GCP credits, it's very important that you get into the habit of stopping your VM when you're not using it._
+_To avoid running out to GCP credits, we will need to get into the habit of stopping our VMs when we're not using them._
 
 1. Go to the Compute Engine page on the GCP console
 1. Select your instance and click Stop to shut down your VM
