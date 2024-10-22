@@ -94,7 +94,10 @@ Plugins:
 
 ### Part 4: Configure dbt
 1. Go back to the Cloud Shell editor (and click Reconnect if your session timed-out)
+1. Make sure you are logged in to your VM as root. If not, run `sudo su -` to become root
+1. `mkdir .dbt`
 1. Move the keyfile from your home directory to `/root/.dbt/`. For example: `mv /home/shirley_cohen/cs378-fa2024-dbt.json /root/.dbt/`
+1. `source dbt-env/bin/activate`
 1. `dbt init jaffle_shop`
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
