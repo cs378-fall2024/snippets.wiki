@@ -207,7 +207,7 @@ jaffle_shop:
   outputs:
     dev:
       method: service-account
-      keyfile: /home/root/.dbt/cs378-fa2024-dbt.json 
+      keyfile: /root/.dbt/cs378-fa2024-dbt.json 
       dataset: jaffle_shop
       job_execution_timeout_seconds: 300
       job_retries: 1
